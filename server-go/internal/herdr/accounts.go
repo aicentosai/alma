@@ -373,7 +373,8 @@ func (a *AgentAccounts) Where(agent, session string) (id string, found bool) {
 // holds: whether the agent's folder dir has the session.
 func (a *AgentAccounts) holds(agent, dir, session string) bool {
 	if agent == "codex" {
-		return herdrtranscript.FindCodexTranscript(session, []string{dir}) != ""
+		file, _ := herdrtranscript.FindCodexRecord(session, []string{dir})
+		return file != ""
 	}
 	return herdrtranscript.ClaudeTranscriptIn(dir, session) != ""
 }
